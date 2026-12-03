@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Démo · Invitation Digitale</title>
+<meta name="description" content="Exemple d'invitation de mariage digitale : programme, itinéraire Google Maps, confirmation de présence, liste des invités et cadeau Wave / Orange Money.">
+<meta property="og:title" content="Invitation Digitale · votre invitation de mariage dans un lien">
+<meta property="og:description" content="Programme, itinéraire, confirmation de présence, cadeau Wave et Orange Money. Touchez pour voir la démo.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a0c18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* ============================================================
+   Concept : une nuit d'amour couleur vin et rose, l'or des bijoux
+   peuls, des motifs géométriques du Fouta comme bordures.
+   Une colonne, pensée d'abord pour le téléphone.
+   ============================================================ */
+:root{
+  --night:#2a0c18;      /* fond principal, vin profond */
+  --night-2:#3b1224;    /* surfaces */
+  --night-3:#5a1d36;    /* bordures, cartes */
+  --love:#ff5d7e;       /* rouge amour */
+  --gold:#e0b768;       /* or */
+  --gold-soft:#f7e3b8;  /* or clair */
+  --rose:#f4a6b5;       /* rose */
+  --ink:#fff1f1;        /* texte principal */
+  --muted:#d4aab8;      /* texte secondaire */
+  --ok:#8fe0b0;
+  --display:"Bodoni Moda", "Didot", "Times New Roman", serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --r:18px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  background-color:var(--night);
+  background-image:
+    radial-gradient(60% 40% at 0% 20%, rgba(255,93,126,.20), transparent 70%),
+    radial-gradient(55% 40% at 100% 55%, rgba(244,166,181,.16), transparent 70%),
+    radial-gradient(70% 45% at 30% 95%, rgba(224,183,104,.12), transparent 70%),
+    linear-gradient(180deg, #2a0c18 0%, #351024 50%, #2a0c18 100%);
+  background-attachment:fixed}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+
+.wrap{width:100%;max-width:640px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+section{padding-block:72px}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 12px}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(2rem,8vw,2.8rem);line-height:1.05;margin:0 0 16px;text-wrap:balance}
+h2 em{color:var(--rose);font-style:italic}
+p.lead{color:var(--muted);margin:0 0 32px;max-width:52ch}
+
+/* ---------- Cœurs (canvas) ---------- */
+#hearts{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+main,header,footer,.band{position:relative;z-index:2}
+
+/* ---------- Bande motif peul (losanges et triangles) ---------- */
+.band{height:22px;background-repeat:repeat-x;background-size:44px 22px;opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 22 11 11 22 22z' fill='%23e0b768'/%3E%3Cpath d='M22 22 33 11 44 22z' fill='%23ff5d7e'/%3E%3Cpath d='M22 0l6 6-6 6-6-6z' fill='%23f7e3b8'/%3E%3Cpath d='M0 0h44v2H0z' fill='%23e0b768'/%3E%3Ccircle cx='0' cy='6' r='2' fill='%23f4a6b5'/%3E%3Ccircle cx='44' cy='6' r='2' fill='%23f4a6b5'/%3E%3C/svg%3E")}
+.band.flip{transform:scaleY(-1)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:min(100svh,880px);display:flex;flex-direction:column;justify-content:flex-end;text-align:center;padding-top:calc(env(safe-area-inset-top,0px) + 48px);padding-bottom:48px;overflow:hidden;
+  background:
+    radial-gradient(90% 60% at 50% 20%, rgba(255,93,126,.35), transparent 65%),
+    radial-gradient(80% 50% at 50% 100%, rgba(224,183,104,.22), transparent 60%),
+    var(--night)}
+.hero-photo{position:absolute;inset:0;background-size:cover;background-position:center 25%;opacity:0;transform:scale(1.08);transition:opacity 1.4s ease,transform 8s ease-out}
+.hero-photo.on{opacity:1;transform:scale(1)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, rgba(42,12,24,.15) 0%, rgba(42,12,24,.35) 40%, rgba(42,12,24,.92) 78%, var(--night) 100%)}
+.hero .wrap{position:relative;z-index:2}
+.big-heart{position:absolute;left:50%;top:38%;width:min(110vw,620px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.5;z-index:1}
+.big-heart path{fill:none;stroke:var(--love);stroke-width:.6;stroke-dasharray:4 3;animation:beat 2.4s ease-in-out infinite;transform-origin:center}
+.big-heart path+path{stroke:var(--gold);stroke-dasharray:none;stroke-width:.35;animation-delay:.3s}
+.has-photo .big-heart{display:none}
+/* Avec photo : la photo occupe le haut, les textes passent dessous pour laisser voir les visages */
+.hero.has-photo{padding-top:calc(env(safe-area-inset-top,0px) + 60svh)}
+.has-photo .hero-photo{inset:0 0 auto 0;height:74svh;background-position:center 18%;
+  -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hero.has-photo::after{background:linear-gradient(180deg,transparent 0,transparent 42svh,rgba(42,12,24,.75) 60svh,var(--night) 74svh)}
+@media (min-width:760px){
+  .hero.has-photo{padding-top:calc(env(safe-area-inset-top,0px) + 64vh)}
+  .has-photo .hero-photo{top:24px;left:0;right:0;margin:0 auto;width:min(540px,86%);height:76vh;border-radius:270px 270px 0 0;background-position:center 15%}
+  .hero.has-photo::after{background:linear-gradient(180deg,transparent 0,transparent 48vh,rgba(42,12,24,.7) 66vh,var(--night) 82vh)}
+}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.04)}30%{transform:scale(.99)}45%{transform:scale(1.03)}}
+
+.hero .eyebrow{opacity:0;animation:rise .9s .2s forwards}
+.names{font-family:var(--display);font-weight:400;line-height:.95;margin:8px 0 14px;font-size:clamp(3rem,15vw,6.2rem);letter-spacing:-.02em;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.names span{display:block;opacity:0;transform:translateY(40px);animation:rise 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.names .n1{animation-delay:.35s}
+.names .amp{font-style:italic;color:var(--love);font-size:.5em;margin:.1em 0;animation-delay:.6s}
+.names .n2{animation-delay:.8s;font-style:italic;color:var(--gold-soft)}
+.couple{font-size:.95rem;letter-spacing:.12em;color:var(--rose);margin:0 0 18px;opacity:0;animation:rise 1s 1s forwards}
+.hero-date{display:inline-flex;align-items:center;gap:14px;font-size:.9rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:0;animation:rise 1s 1.15s forwards}
+.hero-date i{width:28px;height:1px;background:var(--gold)}
+.hero-place{display:block;margin-top:8px;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);opacity:0;animation:rise 1s 1.25s forwards}
+.verse{font-family:var(--display);font-style:italic;color:var(--muted);font-size:1.02rem;max-width:34ch;margin:20px auto 0;opacity:0;animation:rise 1s 1.35s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:420px;margin:28px auto 0;opacity:0;animation:rise 1s 1.55s forwards}
+.cd{background:rgba(59,18,36,.72);border:1px solid var(--night-3);border-radius:14px;padding:12px 4px;backdrop-filter:blur(6px)}
+.cd b{display:block;font-family:var(--display);font-size:clamp(1.6rem,7vw,2.2rem);font-weight:500;color:var(--gold-soft);font-variant-numeric:tabular-nums;line-height:1.1}
+.cd small{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.scroll-hint{margin-top:28px;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);text-decoration:none;display:inline-flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:rise 1s 1.8s forwards}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--love),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- Navigation rapide ---------- */
+.quicknav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(42,12,24,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--night-3)}
+.quicknav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px}
+.quicknav .wrap::-webkit-scrollbar{display:none}
+.quicknav a{flex:0 0 auto;text-decoration:none;font-size:.82rem;font-weight:600;padding:8px 14px;border-radius:999px;color:var(--muted);transition:.25s}
+.quicknav a.on,.quicknav a:hover{color:var(--night);background:var(--gold)}
+
+/* ---------- Révélation au scroll ---------- */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- Histoire ---------- */
+.story{display:grid;gap:18px}
+.quote{font-family:var(--display);font-style:italic;font-size:clamp(1.35rem,5.4vw,1.8rem);line-height:1.35;color:var(--gold-soft);margin:0;text-wrap:balance}
+.sign{color:var(--muted);font-size:.9rem}
+
+/* ---------- Programme ---------- */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--love) 60%,transparent)}
+.step{position:relative;padding-left:56px;padding-bottom:30px}
+.step:last-child{padding-bottom:0}
+.dot{position:absolute;left:6px;top:0;width:27px;height:27px;border-radius:50%;background:var(--night);border:1px solid var(--gold);display:grid;place-items:center;font-size:.8rem;line-height:1}
+.dot svg{width:13px;height:13px;fill:var(--love);animation:beat 2.4s ease-in-out infinite}
+.time{font-family:var(--display);font-size:1.6rem;color:var(--gold-soft);line-height:1;font-variant-numeric:tabular-nums}
+.step h3{margin:6px 0 4px;font-size:1.08rem;font-weight:700}
+.step p{margin:0 0 10px;color:var(--muted);font-size:.95rem}
+.step .who-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--night);background:var(--rose);padding:3px 9px;border-radius:999px;margin-bottom:10px}
+.step.past .time{font-family:var(--body);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ok)}
+.step.past .dot{border-color:var(--ok);color:var(--ok);font-weight:700}
+.step.past h3,.step.past p{opacity:.75}
+.place{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--rose);text-decoration:none;border-bottom:1px dashed rgba(244,166,181,.5);padding-bottom:2px}
+.place svg{width:15px;height:15px;flex:none}
+.cal{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+
+/* ---------- Boutons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .95rem/1 var(--body);padding:15px 22px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-soft);cursor:pointer;text-decoration:none;transition:transform .2s,background .25s,color .25s}
+.btn:hover{background:rgba(224,183,104,.12)}
+.btn:active{transform:scale(.97)}
+.btn.solid{background:linear-gradient(135deg,var(--gold),#cf9a4a);color:var(--night);border-color:transparent}
+.btn.love{background:linear-gradient(135deg,var(--love),#e0406a);color:#fff;border-color:transparent}
+.btn.solid:hover,.btn.love:hover{filter:brightness(1.08)}
+.btn svg{width:18px;height:18px}
+.btn.block{width:100%}
+
+/* ---------- Dress code ---------- */
+.dress{background:rgba(59,18,36,.75);border:1px solid var(--night-3);border-radius:var(--r);padding:26px 22px;backdrop-filter:blur(4px)}
+.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 24px}
+.sw{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.72rem;color:var(--muted);min-width:0;text-align:center}
+.sw i{width:min(48px,100%);aspect-ratio:1;height:auto;border-radius:50%;border:2px solid rgba(255,255,255,.14);box-shadow:inset 0 -6px 12px rgba(0,0,0,.25);transition:transform .3s}
+.sw:hover i{transform:translateY(-4px) scale(1.05)}
+.dress-grid{display:grid;gap:14px}
+.who{border-top:1px solid var(--night-3);padding-top:14px}
+.who h3{margin:0 0 4px;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.who p{margin:0;color:var(--ink);font-size:.95rem}
+.note{margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(255,93,126,.12);color:var(--rose);font-size:.88rem}
+
+/* ---------- Lieu / Maps ---------- */
+.venues{display:grid;gap:18px}
+.venue{background:rgba(59,18,36,.8);border:1px solid var(--night-3);border-radius:var(--r);overflow:hidden}
+.map{position:relative;aspect-ratio:16/11;max-width:100%;background:var(--night-3)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.85rem}
+.venue-body{padding:18px 18px 20px;display:grid;gap:6px}
+.venue-body .tag{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.venue-body h3{margin:0;font-family:var(--display);font-weight:500;font-size:1.5rem}
+.venue-body p{margin:0 0 10px;color:var(--muted);font-size:.92rem}
+.venue-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.venue-actions .btn{padding:13px 12px;font-size:.85rem}
+
+/* ---------- Galerie ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery button{all:unset;cursor:pointer;position:relative;aspect-ratio:1;max-width:100%;border-radius:10px;overflow:hidden;background:var(--night-3)}
+.gallery button:first-child{grid-column:span 2;grid-row:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gallery button:hover img{transform:scale(1.06)}
+.gallery button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.empty-gal{text-align:center;padding:36px 20px;border:1px dashed var(--night-3);border-radius:var(--r);background:rgba(59,18,36,.6)}
+.empty-gal svg{width:44px;height:44px;fill:var(--love);animation:beat 2.4s ease-in-out infinite}
+.empty-gal p{color:var(--muted);margin:10px auto 18px;max-width:34ch}
+.gal-foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.85rem}
+.lightbox{position:fixed;inset:0;z-index:70;background:rgba(15,3,8,.96);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lb-track{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lb-track::-webkit-scrollbar{display:none}
+.lb-track figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:center;display:grid;place-items:center;padding:calc(56px + env(safe-area-inset-top,0px)) 12px 12px}
+.lb-track img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+.lb-bar button,.lb-close{width:46px;height:46px;border-radius:50%;border:1px solid var(--night-3);background:rgba(59,18,36,.8);color:var(--ink);font-size:1.3rem;cursor:pointer}
+.lb-close{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:2}
+
+/* ---------- RSVP ---------- */
+.rsvp{background:linear-gradient(160deg,rgba(59,18,36,.9),rgba(48,14,30,.9));border:1px solid var(--night-3);border-radius:24px;padding:28px 20px}
+form{display:grid;gap:16px}
+label{display:grid;gap:7px;font-size:.82rem;font-weight:600;color:var(--muted)}
+input,select,textarea{font:500 1rem var(--body);color:var(--ink);background:rgba(42,12,24,.75);border:1px solid var(--night-3);border-radius:12px;padding:14px;width:100%;transition:border-color .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:90px;resize:vertical}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.choice label{cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;padding:15px 10px;border-radius:12px;border:1px solid var(--night-3);background:rgba(42,12,24,.6);color:var(--ink);font-size:.92rem;transition:.25s}
+.choice input:checked+label{border-color:var(--gold);background:rgba(224,183,104,.14);color:var(--gold-soft)}
+.choice input:focus-visible+label{outline:2px solid var(--gold);outline-offset:2px}
+.stepper{display:flex;align-items:center;gap:12px}
+.stepper button{width:46px;height:46px;border-radius:50%;border:1px solid var(--night-3);background:rgba(42,12,24,.75);color:var(--gold-soft);font-size:1.3rem;cursor:pointer}
+.stepper output{font-family:var(--display);font-size:1.8rem;min-width:2ch;text-align:center;color:var(--gold-soft)}
+.err{color:#ffb1a6;font-size:.85rem;min-height:1.2em;margin:0}
+.done{text-align:center;padding:20px 6px}
+.done .check{width:74px;height:74px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgba(255,93,126,.14);border:1px solid var(--love)}
+.done .check svg{width:34px;height:34px;fill:var(--love);animation:beat 1.6s ease-in-out infinite}
+.done h3{font-family:var(--display);font-weight:500;font-size:1.7rem;margin:0 0 6px}
+.done p{color:var(--muted);margin:0}
+.alt{margin-top:16px;text-align:center;font-size:.85rem;color:var(--muted)}
+
+/* ---------- Footer ---------- */
+footer{text-align:center;padding-block:56px 40px;color:var(--muted);font-size:.85rem}
+footer .mono{font-family:var(--display);font-size:3rem;color:var(--gold);font-style:italic;line-height:1}
+.phone{display:inline-flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.phone b{font-size:1.15rem;color:var(--gold-soft);letter-spacing:.04em;user-select:all}
+.mini{font:600 .78rem var(--body);padding:8px 12px;border-radius:999px;border:1px solid var(--night-3);background:rgba(42,12,24,.7);color:var(--ink);text-decoration:none;cursor:pointer}
+
+/* ---------- Barre fixe en bas ---------- */
+.giftbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:linear-gradient(transparent,rgba(42,12,24,.96) 35%);padding:22px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.giftbar .inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1.25fr;gap:10px}
+.giftbar .btn{padding:15px 10px;font-size:.9rem}
+.giftbar .btn.love{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,93,126,.18),0 10px 30px rgba(255,93,126,.3)}}
+
+/* ---------- Modal cadeau ---------- */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(20,4,10,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.modal.open{opacity:1;pointer-events:auto}
+.sheet{position:relative;width:100%;max-width:460px;background:var(--night-2);border:1px solid var(--night-3);border-radius:26px 26px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom,0px));transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);text-align:center;max-height:92svh;overflow-y:auto}
+.modal.open .sheet{transform:none}
+.grip{width:44px;height:4px;border-radius:4px;background:var(--night-3);margin:0 auto 18px}
+.sheet h3{font-family:var(--display);font-weight:500;font-size:1.8rem;margin:0 0 6px}
+.sheet p{color:var(--muted);margin:0 0 18px;font-size:.93rem}
+.qr{background:#fff;border-radius:18px;padding:16px;width:min(240px,70vw);aspect-ratio:1;margin:0 auto 18px;display:grid;place-items:center;color:#2a0c18;font-size:.85rem;text-align:center}
+.qr canvas,.qr img{width:100%!important;height:auto!important;display:block}
+.pay-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.pay-tabs button{font:600 .82rem var(--body);padding:9px 14px;border-radius:999px;border:1px solid var(--night-3);background:transparent;color:var(--muted);cursor:pointer}
+.pay-tabs button[aria-selected="true"]{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.sheet .btns{display:grid;gap:10px}
+.close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted);font-size:1.6rem;cursor:pointer;line-height:1}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--gold);color:var(--night);font-weight:700;font-size:.88rem;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- Espace du marié ---------- */
+.lock-link{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-size:.8rem;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:999px;border:1px solid var(--night-3)}
+.lock-link:hover{color:var(--gold-soft);border-color:var(--gold)}
+.lock-link svg{width:15px;height:15px}
+.admin{position:fixed;inset:0;z-index:80;background:var(--night);background-image:radial-gradient(60% 40% at 0% 0%,rgba(255,93,126,.18),transparent 70%);overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .3s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.admin.open{opacity:1;pointer-events:auto}
+.ad-x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--night-3);background:rgba(59,18,36,.9);color:var(--ink);font-size:1.5rem;cursor:pointer}
+.ad-pin{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 20px}
+.ad-lock{width:40px;height:40px;color:var(--gold)}
+.ad-pin h3{font-family:var(--display);font-weight:500;font-size:1.9rem;margin:10px 0 2px}
+.ad-pin p{color:var(--muted);margin:0}
+.ad-dots{display:flex;gap:16px;margin:26px 0 8px}
+.ad-dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--gold);transition:background .15s,transform .15s}
+.ad-dots i.on{background:var(--gold);transform:scale(1.1)}
+.ad-dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.ad-err{color:#ffb1a6!important;font-size:.88rem;min-height:1.4em;margin:6px 0 14px!important}
+.ad-pad{display:grid;grid-template-columns:repeat(3,72px);gap:14px}
+.ad-pad button{width:72px;height:72px;border-radius:50%;border:1px solid var(--night-3);background:rgba(59,18,36,.75);color:var(--ink);font:500 1.6rem var(--display);cursor:pointer;transition:background .15s,transform .1s}
+.ad-pad button:active{transform:scale(.92);background:rgba(224,183,104,.25)}
+.ad-pad button:disabled{opacity:.4}
+.ad-wrap{max-width:900px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.ad-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;padding-right:48px}
+.ad-top h3{font-family:var(--display);font-weight:500;font-size:2rem;margin:0;line-height:1.1}
+.ad-top h3 em{color:var(--rose)}
+.ad-actions{display:flex;flex-wrap:wrap;gap:8px}
+.ad-sub{color:var(--muted);font-size:.8rem;margin:6px 0 0}
+.ad-banner{margin:0;background:rgba(224,183,104,.14);border:1px solid rgba(224,183,104,.4);color:var(--gold-soft);padding:10px 14px;border-radius:12px;font-size:.85rem}
+.ad-card{background:rgba(59,18,36,.78);border:1px solid var(--night-3);border-radius:16px;padding:16px;min-width:0}
+.ad-card h4{margin:0 0 12px;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.ad-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ad-kpi small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.ad-kpi b{display:block;font-family:var(--display);font-weight:500;font-size:2.3rem;line-height:1.1;color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.ad-kpi span{font-size:.78rem;color:var(--muted)}
+.ad-kpi.big{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,93,126,.28),rgba(59,18,36,.85))}
+.ad-kpi.big b{font-size:3.4rem;color:#fff}
+.ad-progress{height:8px;border-radius:8px;background:rgba(42,12,24,.8);margin-top:10px;overflow:hidden}
+.ad-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--love),var(--gold));border-radius:8px;transition:width .8s}
+.ad-bars{display:grid;gap:12px}
+.ad-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:.88rem}
+.ad-bar b{color:var(--gold-soft);font-variant-numeric:tabular-nums}
+.ad-bar .t{grid-column:1/-1;height:10px;border-radius:10px;background:rgba(42,12,24,.8);overflow:hidden}
+.ad-bar .t i{display:block;height:100%;border-radius:10px;background:var(--rose);transition:width .8s}
+.ad-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+.ad-filters input,.ad-filters select{padding:11px 12px;font-size:.95rem}
+.ad-list{display:grid;gap:8px}
+.ad-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:12px;border-radius:12px;background:rgba(42,12,24,.55);border:1px solid var(--night-3)}
+.ad-row b{font-size:.98rem;overflow-wrap:anywhere}
+.ad-row .n{font-family:var(--display);font-size:1.5rem;color:var(--gold-soft);grid-row:span 2;align-self:center;font-variant-numeric:tabular-nums}
+.ad-row .meta{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}
+.ad-row .meta a{color:var(--rose);text-decoration:none;font-weight:600}
+.pill{display:inline-block;font-size:.68rem;font-weight:800;padding:2px 9px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.pill.yes{background:rgba(143,224,176,.16);color:var(--ok)}
+.pill.no{background:rgba(255,157,138,.16);color:#ff9d8a}
+.ad-msgs{display:grid;gap:10px}
+.ad-msgs blockquote{margin:0;padding:12px 14px;border-left:3px solid var(--love);background:rgba(42,12,24,.55);border-radius:0 10px 10px 0}
+.ad-msgs cite{display:block;font-style:normal;font-size:.8rem;color:var(--gold);margin-top:6px;font-weight:700}
+@media (min-width:720px){
+  .ad-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ad-kpi.big{grid-column:span 2;grid-row:span 2}
+}
+
+/* numéro affiché à la place du QR code quand il n'y a pas de lien de paiement */
+.qr.as-number{aspect-ratio:auto;width:100%;max-width:340px;padding:22px 16px;background:linear-gradient(135deg,var(--gold-soft),#fff);}
+.pay-num{display:grid;gap:4px;color:var(--night)}
+.pay-num small{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.7}
+.pay-num b{font-family:var(--display);font-size:clamp(1.7rem,8vw,2.2rem);font-weight:600;letter-spacing:.02em;font-variant-numeric:tabular-nums;user-select:all}
+.pay-num span{font-size:.95rem;font-weight:600}
+
+/* ---------- Mode démo ---------- */
+.demo-pill{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;padding:7px 14px;border-radius:999px;font-size:.74rem;letter-spacing:.06em;text-decoration:none;color:var(--ink);background:rgba(59,18,36,.75);border:1px solid var(--gold);backdrop-filter:blur(6px);opacity:0;animation:rise .9s .1s forwards}
+.demo-pill b{color:var(--gold-soft)}
+.promo{background:linear-gradient(160deg,rgba(255,93,126,.18),rgba(59,18,36,.9));border:1px solid var(--gold);border-radius:24px;padding:28px 20px;display:grid;gap:4px}
+.promo .lead{margin-bottom:16px}
+.feats{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.feats li{position:relative;padding-left:28px;color:var(--ink);font-size:.95rem}
+.feats li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:12px;border-radius:50%;background:var(--love);box-shadow:0 0 0 4px rgba(255,93,126,.18)}
+.feats b{color:var(--gold-soft)}
+.try{margin:0 0 18px;padding:12px 14px;border-radius:12px;background:rgba(42,12,24,.6);color:var(--muted);font-size:.88rem}
+.try b{color:var(--gold-soft)}
+.demo-hint{margin-top:6px!important;font-size:.85rem;color:var(--gold)!important}
+.demo-warn{margin:-8px 0 14px!important;font-size:.8rem!important;color:var(--rose)!important;font-weight:600}
+
+/* badge ajouté par Netlify : il recouvrait le bouton « Envoyer un cadeau » */
+#nl-badge-frame{display:none!important}
+
+/* fenêtres fermées : invisibles aussi au clavier et aux lecteurs d'écran */
+.admin,.lightbox,.modal{visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.admin.open,.lightbox.open,.modal.open{visibility:visible;transition:opacity .3s,visibility 0s}
+
+@media (min-width:760px){
+  section{padding-block:96px}
+  .dress-grid{grid-template-columns:1fr 1fr}
+  .modal{place-items:center}
+  .sheet{border-radius:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #hearts{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="hearts" aria-hidden="true"></canvas>
+
+<header class="hero" id="accueil">
+  <div class="hero-photo" id="hero-photo" role="img" aria-label="Photo des mariés"></div>
+  <svg class="big-heart" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 86C22 66 10 52 10 35a18 18 0 0 1 40-8 18 18 0 0 1 40 8c0 17-12 31-40 51z"/>
+    <path d="M50 80C26 62 16 50 16 36a14 14 0 0 1 34-6 14 14 0 0 1 34 6c0 14-10 26-34 44z"/>
+  </svg>
+  <div class="wrap">
+    <a class="demo-pill" href="#creer">Démo · <b>Invitation Digitale</b></a>
+    <p class="eyebrow">Bismillah · Nous célébrons notre union</p>
+    <h1 class="names">
+      <span class="n1">Monsieur</span>
+      <span class="amp">&amp;</span>
+      <span class="n2">Madame Sow</span>
+    </h1>
+    <p class="couple">Ousmane Sow &amp; Khadija Diallo</p>
+    <div class="hero-date"><i></i><span>Samedi 15 mai 2027</span><i></i></div>
+    <span class="hero-place">Les Almadies · Dakar</span>
+    <p class="verse">« Et parmi Ses signes, Il a créé pour vous des épouses afin que vous viviez en tranquillité avec elles, et Il a mis entre vous de l'affection et de la bonté. » — Coran 30:21</p>
+    <div class="countdown" role="timer" aria-label="Compte à rebours jusqu'au mariage">
+      <div class="cd"><b id="cd-d">--</b><small>Jours</small></div>
+      <div class="cd"><b id="cd-h">--</b><small>Heures</small></div>
+      <div class="cd"><b id="cd-m">--</b><small>Min</small></div>
+      <div class="cd"><b id="cd-s">--</b><small>Sec</small></div>
+    </div>
+    <a class="scroll-hint" href="#programme">Découvrir</a>
+  </div>
+</header>
+<div class="band" aria-hidden="true"></div>
+
+<nav class="quicknav" aria-label="Sections">
+  <div class="wrap">
+    <a href="#histoire">Notre histoire</a>
+    <a href="#programme">Programme</a>
+    <a href="#lieux">Lieu</a>
+    <a href="#rsvp">Présence</a>
+    <a href="#photos">Photos</a>
+    <a href="#creer">Créer la mienne</a>
+  </div>
+</nav>
+
+<main>
+  <section id="histoire">
+    <div class="wrap story reveal">
+      <p class="eyebrow">Notre histoire</p>
+      <p class="quote">Deux familles, deux cœurs, une seule promesse. Avec la bénédiction de nos parents, nous avons la joie de vous inviter à notre mariage, pour une journée de prières, de partage et de fête.</p>
+      <p class="sign">— Ousmane Sow &amp; Khadija Diallo, et leurs familles</p>
+    </div>
+  </section>
+
+  <section id="programme">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Le programme</p>
+        <h2>Une journée, <em>cinq moments</em></h2>
+        <p class="lead">Touchez le lieu pour l'ouvrir dans Google Maps et lancer l'itinéraire.</p>
+      </div>
+      <ol class="timeline" id="timeline"></ol>
+      <div class="cal reveal">
+        <a class="btn" id="addcal" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Ajouter à mon agenda
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="lieux">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Le lieu</p>
+        <h2>Nous <em>trouver</em></h2>
+        <p class="lead">Le bouton « Itinéraire » vous guide depuis votre position jusqu'à chaque lieu.</p>
+      </div>
+      <div class="venues" id="venues"></div>
+    </div>
+  </section>
+
+  <section id="rsvp">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Confirmer sa présence</p>
+        <h2>Serez-vous <em>des nôtres ?</em></h2>
+        <p class="lead">Merci de répondre avant le 30 avril 2027, pour que la famille prépare votre accueil.</p>
+      </div>
+      <div class="rsvp reveal">
+        <form id="rsvp-form" novalidate>
+          <label for="f-name">Nom et prénom
+            <input id="f-name" name="nom" autocomplete="name" placeholder="Ex. Fatoumata Sow" required>
+          </label>
+          <label for="f-phone">Téléphone (WhatsApp)
+            <input id="f-phone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+221 77 000 00 00">
+          </label>
+          <div>
+            <label style="margin-bottom:7px">Votre réponse</label>
+            <div class="choice" role="radiogroup">
+              <input type="radio" id="f-yes" name="presence" value="Oui" checked><label for="f-yes">♥ Je serai là</label>
+              <input type="radio" id="f-no" name="presence" value="Non"><label for="f-no">Je ne pourrai pas</label>
+            </div>
+          </div>
+          <div id="guests-wrap">
+            <label style="margin-bottom:7px">Nombre de personnes (vous compris)</label>
+            <div class="stepper">
+              <button type="button" id="minus" aria-label="Retirer une personne">−</button>
+              <output id="guests" aria-live="polite">1</output>
+              <button type="button" id="plus" aria-label="Ajouter une personne">+</button>
+            </div>
+          </div>
+          <label for="f-event">Je viendrai pour
+            <select id="f-event" name="moments">
+              <option>Toute la journée</option>
+              <option>La bénédiction religieuse</option>
+              <option>Le cocktail et le dîner</option>
+              <option>La soirée dansante</option>
+            </select>
+          </label>
+          <label for="f-msg">Un mot pour les mariés (facultatif)
+            <textarea id="f-msg" name="message" placeholder="Vos prières, vos vœux, une question…"></textarea>
+          </label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn solid block" type="submit" id="submit">Envoyer ma réponse</button>
+        </form>
+        <div class="done" id="done" hidden>
+          <div class="check"><svg viewBox="0 0 24 24"><path d="M12 21C6 16.5 2.5 13 2.5 8.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 9.5 2.6C21.5 13 18 16.5 12 21z"/></svg></div>
+          <h3 id="done-title">Merci !</h3>
+          <p id="done-text">Votre réponse a bien été envoyée aux mariés.</p>
+          <button class="btn" type="button" id="again" style="margin-top:18px">Répondre pour une autre personne</button>
+        </div>
+        <p class="alt" id="alt-form" hidden>Le formulaire ne marche pas ? <a id="alt-link" target="_blank" rel="noopener">Répondre ici</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="photos">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">Souvenirs</p>
+        <h2>Les photos <em>du mariage</em></h2>
+        <p class="lead">Revivez la journée en images. Touchez une photo pour l'agrandir.</p>
+      </div>
+      <div id="gallery-wrap" class="reveal"></div>
+    </div>
+  </section>
+
+  <section id="creer">
+    <div class="wrap">
+      <div class="promo reveal">
+        <p class="eyebrow">Invitation Digitale</p>
+        <h2>Votre mariage mérite <em>cette invitation</em></h2>
+        <p class="lead">Ce site est une démonstration. Nous créons le vôtre, à vos noms, avec votre photo et votre programme, prêt à partager sur WhatsApp.</p>
+        <ul class="feats">
+          <li><b>Un seul lien</b> à envoyer à tous vos invités</li>
+          <li><b>Itinéraire Google Maps</b> jusqu'à chaque lieu, de Dakar au village</li>
+          <li><b>Confirmation de présence</b> en un clic</li>
+          <li><b>Votre liste des invités</b>, protégée par un code : combien viennent, à quel moment</li>
+          <li><b>Cadeaux</b> par Wave et Orange Money</li>
+          <li><b>Galerie photos</b> après la fête</li>
+        </ul>
+        <p class="try">Essayez : confirmez votre présence ci-dessus, puis ouvrez <b>« Liste des invités »</b> en bas de page avec le code <b>0000</b>.</p>
+        <a class="btn love block" id="demo-wa" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+          Je veux mon invitation
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photos du mariage">
+  <button class="lb-close" type="button" id="lb-close" aria-label="Fermer">×</button>
+  <div class="lb-track" id="lb-track"></div>
+  <div class="lb-bar">
+    <button type="button" id="lb-prev" aria-label="Photo précédente">‹</button>
+    <span id="lb-count">1 / 1</span>
+    <button type="button" id="lb-next" aria-label="Photo suivante">›</button>
+  </div>
+</div>
+
+<div class="band flip" aria-hidden="true"></div>
+<footer>
+  <div class="wrap">
+    <div class="mono">O &amp; K</div>
+    <p>15 · 05 · 2027 · Dakar</p>
+    <p style="margin-bottom:4px">Pour toute question, appelez la famille :</p>
+    <div class="phone">
+      <b id="contact"></b>
+      <a class="mini" id="call" href="#">Appeler</a>
+      <a class="mini" id="wa" target="_blank" rel="noopener" href="#">WhatsApp</a>
+    </div>
+    <button class="lock-link" type="button" id="open-admin">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      Liste des invités
+    </button>
+  </div>
+</footer>
+
+<!-- ============ Espace privé du marié : liste des invités ============ -->
+<div class="admin" id="admin" role="dialog" aria-modal="true" aria-label="Liste des invités">
+  <button class="ad-x" type="button" id="ad-close" aria-label="Fermer">×</button>
+
+  <div class="ad-pin" id="ad-pin">
+    <svg class="ad-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    <h3>Espace du marié</h3>
+    <p>Entrez votre code à 4 chiffres</p>
+    <p class="demo-hint">Démo : tapez <b>0000</b></p>
+    <div class="ad-dots" id="ad-dots" aria-live="polite"><i></i><i></i><i></i><i></i></div>
+    <p class="ad-err" id="ad-err" role="alert"></p>
+    <div class="ad-pad" id="ad-pad">
+      <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+      <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+      <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+      <span></span><button type="button">0</button><button type="button" data-del aria-label="Effacer">⌫</button>
+    </div>
+  </div>
+
+  <div class="ad-dash" id="ad-dash" hidden>
+    <div class="ad-wrap">
+      <div class="ad-top">
+        <div>
+          <p class="eyebrow" style="margin:0 0 4px">Espace du marié</p>
+          <h3>Liste des <em>invités</em></h3>
+          <p class="ad-sub" id="ad-updated">—</p>
+        </div>
+        <div class="ad-actions">
+          <button class="mini" type="button" id="ad-refresh">Actualiser</button>
+          <button class="mini" type="button" id="ad-csv">Exporter (Excel)</button>
+          <button class="mini" type="button" id="ad-lock">Verrouiller</button>
+        </div>
+      </div>
+      <p class="ad-banner" id="ad-demo" hidden>Données d'exemple : ces invités sont fictifs. Les vraies réponses s'afficheront une fois Google Sheets relié.</p>
+
+      <div class="ad-kpis">
+        <div class="ad-card ad-kpi big">
+          <small>Invités confirmés</small><b id="ak-total">0</b><span id="ak-goal"></span>
+          <div class="ad-progress"><i id="ak-bar"></i></div>
+        </div>
+        <div class="ad-card ad-kpi"><small>Réponses</small><b id="ak-resp">0</b><span>formulaires</span></div>
+        <div class="ad-card ad-kpi"><small>Présents</small><b id="ak-yes">0</b><span id="ak-yes-pct">foyers</span></div>
+        <div class="ad-card ad-kpi"><small>Absents</small><b id="ak-no">0</b><span>foyers</span></div>
+        <div class="ad-card ad-kpi"><small>Moyenne</small><b id="ak-avg">0</b><span>pers. par foyer</span></div>
+      </div>
+
+      <div class="ad-card">
+        <h4>Personnes par moment</h4>
+        <div class="ad-bars" id="ad-bars"></div>
+        <p class="ad-sub">« Toute la journée » compte pour chaque moment : utile pour prévoir les places et les repas.</p>
+      </div>
+
+      <div class="ad-card">
+        <h4>Réponses</h4>
+        <div class="ad-filters">
+          <input id="ad-q" type="search" placeholder="Rechercher un nom ou un numéro" aria-label="Rechercher">
+          <select id="ad-f" aria-label="Filtrer"><option value="all">Tous</option><option value="Oui">Présents</option><option value="Non">Absents</option></select>
+        </div>
+        <div class="ad-list" id="ad-rows"></div>
+        <p class="ad-sub" id="ad-shown"></p>
+      </div>
+
+      <div class="ad-card">
+        <h4>Mots pour les mariés</h4>
+        <div class="ad-msgs" id="ad-msgs"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="giftbar">
+  <div class="inner">
+    <a class="btn" href="#rsvp">Je confirme</a>
+    <button class="btn love" type="button" id="open-gift">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 8 3.5 6.5 8 12 8zm0 0s1.5-5 4-4.5S17.5 8 12 8z"/></svg>
+      Envoyer un cadeau
+    </button>
+  </div>
+</div>
+
+<div class="modal" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-title">
+  <div class="sheet">
+    <button class="close" type="button" id="close-gift" aria-label="Fermer">×</button>
+    <div class="grip"></div>
+    <h3 id="gift-title">Un cadeau pour les mariés</h3>
+    <p id="pay-intro">Envoyez votre cadeau par Wave ou Orange Money.</p>
+    <div class="pay-tabs" id="pay-tabs" role="tablist"></div>
+    <div class="qr" id="qr" aria-label="QR code de paiement"></div>
+    <p id="pay-hint" style="font-size:.85rem"></p>
+    <p class="demo-warn">Numéro de démonstration : n'envoyez pas d'argent.</p>
+    <div class="btns">
+      <a class="btn solid block" id="pay-link" target="_blank" rel="noopener">Ouvrir le lien de paiement</a>
+      <button class="btn block" type="button" id="copy-pay">Copier le numéro</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+/* =================================================================
+   CONFIGURATION — tout ce qu'il faut modifier est ici.
+   ================================================================= */
+const CONFIG = {
+  dateISO: "2027-05-15T10:00:00Z",            // début de la journée (heure du Sénégal = GMT)
+
+  // MODE DÉMO : bandeau, section « Créer la mienne », code 0000 affiché, numéros factices
+  demo: {
+    brand: "Invitation Digitale",
+    // Numéro WhatsApp de l'entreprise, chiffres seulement avec l'indicatif (ex. "221770000000"). Vide = bouton masqué.
+    whatsapp: ""
+  },
+
+  // Photo d'accueil : déposez la photo des mariés dans ce dossier sous ce nom
+  heroPhoto: "photo-maries.jpg",   // photo du couple fictif (à ajouter) ; sans photo, l'accueil garde son fond rose
+
+  contact: "+221 70 000 00 00 (démo)",
+
+  // RSVP : collez ici l'URL de l'application Google Apps Script (voir LISEZMOI.md)
+  rsvpEndpoint: "",   // démo : les réponses ne sont pas enregistrées
+  rsvpBackupForm: "",
+  // Nombre d'invités prévus, pour la barre de progression de la liste des invités (0 = pas de barre)
+  guestGoal: 300,
+  // Le code à 4 chiffres du marié se règle dans le script Google (ADMIN_KEY), pas ici.
+
+  // Paiement du cadeau. Avec un lien (url), un QR code est généré ;
+  // sans lien (url: ""), le numéro s'affiche en grand avec un bouton « Copier ».
+  payments: [
+    { name: "Wave",         url: "", number: "+221 70 000 00 00", owner: "Khadija Diallo (démo)" },
+    { name: "Orange Money", url: "", number: "+221 70 000 00 00", owner: "Khadija Diallo (démo)" }
+  ],
+
+  // Lieu. Pour une précision parfaite, remplacez query par les coordonnées GPS de la maison, ex. "16.0123,-15.4567"
+  venues: {
+    mosquee: { tag: "Bénédiction religieuse · 10h00", name: "Mosquée de la Divinité", address: "Ouakam, Dakar", query: "Mosquée de la Divinité, Ouakam, Dakar" },
+    salle:   { tag: "Cocktail, dîner & soirée · dès 16h00", name: "Espace réception des Almadies", address: "Route des Almadies, Dakar", query: "Les Almadies, Dakar" }
+  },
+
+  // Galerie : après le mariage, mettez les photos dans le dossier "photos" et listez-les ici.
+  // Ex. gallery: ["photos/01.jpg", "photos/02.jpg", "photos/03.jpg"]
+  gallery: [],
+  // Optionnel : lien d'un album Google Photos partagé (les invités peuvent y ajouter leurs photos)
+  albumLink: "",
+
+  // Étape déjà passée : affichée cochée, sans heure ni lieu
+  blessing: null,
+
+  program: [
+    { time: "10h00", title: "Bénédiction religieuse", text: "Célébration du mariage à la mosquée, en présence des deux familles.", who: "Familles & proches", venue: "mosquee" },
+    { time: "16h00", title: "Accueil & cocktail", text: "Les invités sont accueillis avec des rafraîchissements, au son de la kora.", venue: "salle" },
+    { time: "17h30", title: "Entrée des mariés & photos", text: "Arrivée d'Ousmane et Khadija, puis séance photos avec les familles et les amis.", who: "Souvenirs", venue: "salle" },
+    { time: "19h30", title: "Dîner", text: "Dîner servi à table, discours des familles et des témoins.", venue: "salle" },
+    { time: "22h00", title: "Soirée dansante & gâteau", text: "Ouverture du bal par les mariés, gâteau, puis la piste est à vous.", venue: "salle" }
+  ]
+};
+
+/* ================================================================= */
+document.documentElement.classList.add("js");
+const $ = s => document.querySelector(s);
+const mapsSearch = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const mapsDir    = q => "https://www.google.com/maps/dir/?api=1&destination=" + encodeURIComponent(q);
+const mapsEmbed  = q => "https://www.google.com/maps?q=" + encodeURIComponent(q) + "&output=embed";
+const pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+const heartSvg = '<svg viewBox="0 0 24 24"><path d="M12 21C6 16.5 2.5 13 2.5 8.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 9.5 2.6C21.5 13 18 16.5 12 21z"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- Photo d'accueil ---------- */
+if (CONFIG.heroPhoto) {
+  const img = new Image();
+  img.onload = () => { const el = $("#hero-photo"); el.style.backgroundImage = `url("${CONFIG.heroPhoto}")`; el.classList.add("on"); $("#accueil").classList.add("has-photo"); };
+  img.src = CONFIG.heroPhoto;
+}
+
+/* ---------- Bouton WhatsApp de l'entreprise (démo) ---------- */
+if (CONFIG.demo && CONFIG.demo.whatsapp) {
+  const msg = encodeURIComponent("Bonjour, j'ai vu la démo " + CONFIG.demo.brand + " et je veux une invitation pour mon mariage.");
+  const b = $("#demo-wa"); b.href = "https://wa.me/" + CONFIG.demo.whatsapp + "?text=" + msg; b.hidden = false;
+}
+
+/* ---------- Contact ---------- */
+(() => {
+  const digits = CONFIG.contact.replace(/[^\d+]/g, "");
+  $("#contact").textContent = CONFIG.contact;
+  $("#call").href = "tel:" + digits;
+  $("#wa").href = "https://wa.me/" + digits.replace("+", "");
+})();
+
+/* ---------- Programme ---------- */
+$("#timeline").innerHTML = (CONFIG.blessing ? `<li class="step past reveal"><span class="dot">✓</span>
+    <div class="time">Déjà célébrée</div>
+    <h3>${esc(CONFIG.blessing.title)}</h3><p>${esc(CONFIG.blessing.text)}</p></li>` : "") + CONFIG.program.map(p => {
+  const v = CONFIG.venues[p.venue];
+  return `<li class="step reveal"><span class="dot">${heartSvg}</span>
+    <div class="time">${esc(p.time)}</div>
+    <h3>${esc(p.title)}</h3><p>${esc(p.text)}</p>
+    ${p.who ? `<span class="who-tag">${esc(p.who)}</span><br>` : ""}
+    <a class="place" href="${mapsSearch(v.query)}" target="_blank" rel="noopener">${pin}${esc(v.name)}</a></li>`;
+}).join("");
+
+/* ---------- Lieu ---------- */
+$("#venues").innerHTML = Object.values(CONFIG.venues).map(v => `
+  <article class="venue reveal">
+    <div class="map" data-q="${esc(v.query)}"><span class="load">Chargement de la carte…</span></div>
+    <div class="venue-body">
+      <span class="tag">${esc(v.tag)}</span>
+      <h3>${esc(v.name)}</h3>
+      <p>${esc(v.address)}</p>
+      <div class="venue-actions">
+        <a class="btn solid" href="${mapsDir(v.query)}" target="_blank" rel="noopener">${pin}Itinéraire</a>
+        <a class="btn" href="${mapsSearch(v.query)}" target="_blank" rel="noopener">Voir sur Maps</a>
+      </div>
+    </div>
+  </article>`).join("");
+
+const mapObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, f = document.createElement("iframe");
+  f.src = mapsEmbed(el.dataset.q); f.loading = "lazy"; f.title = "Carte : " + el.dataset.q;
+  el.appendChild(f); mapObs.unobserve(el);
+}), { rootMargin: "300px" });
+document.querySelectorAll(".map").forEach(m => mapObs.observe(m));
+
+/* ---------- Agenda ---------- */
+(() => {
+  const v = Object.values(CONFIG.venues)[0];
+  const u = new URL("https://calendar.google.com/calendar/render");
+  u.searchParams.set("action", "TEMPLATE");
+  u.searchParams.set("text", "Mariage de Ousmane Sow & Khadija Diallo (démo)");
+  u.searchParams.set("dates", "20270515T100000Z/20270515T233000Z");
+  u.searchParams.set("details", "Programme et lieu : " + location.href.split("#")[0]);
+  u.searchParams.set("location", v.name + ", " + v.address);
+  $("#addcal").href = u.toString();
+})();
+
+/* ---------- Compte à rebours ---------- */
+(() => {
+  const target = new Date(CONFIG.dateISO).getTime();
+  const pad = n => String(n).padStart(2, "0");
+  const tick = () => {
+    let d = Math.max(0, target - Date.now()) / 1000;
+    const days = Math.floor(d / 86400); d -= days * 86400;
+    const h = Math.floor(d / 3600); d -= h * 3600;
+    const m = Math.floor(d / 60); const s = Math.floor(d - m * 60);
+    $("#cd-d").textContent = days; $("#cd-h").textContent = pad(h);
+    $("#cd-m").textContent = pad(m); $("#cd-s").textContent = pad(s);
+  };
+  tick(); setInterval(tick, 1000);
+})();
+
+/* ---------- Révélations & nav active ---------- */
+const revObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add("in"); revObs.unobserve(e.target); }
+}), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach(el => revObs.observe(el));
+const navLinks = [...document.querySelectorAll(".quicknav a")];
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => {
+    const on = a.getAttribute("href") === "#" + e.target.id;
+    a.classList.toggle("on", on);
+    if (on) a.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  });
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main section").forEach(s => secObs.observe(s));
+
+/* ---------- Cœurs qui montent + jets de cœurs au toucher ---------- */
+const Hearts = (() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const c = $("#hearts"), x = c.getContext("2d");
+  let W, H;
+  const colors = ["#ff5d7e", "#f4a6b5", "#e0b768", "#ff8fa6", "#f7e3b8"];
+  const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener("resize", size);
+  const make = (px, py, burst) => {
+    const a = Math.random() * Math.PI * 2, sp = 2 + Math.random() * 4;
+    return {
+      x: px ?? Math.random() * W, y: py ?? H + 20 + Math.random() * H,
+      s: burst ? 6 + Math.random() * 8 : 5 + Math.random() * 11,
+      vx: burst ? Math.cos(a) * sp : -.2 + Math.random() * .4,
+      vy: burst ? Math.sin(a) * sp - 2 : -(.35 + Math.random() * .8),
+      sw: Math.random() * 6.28, rot: -.3 + Math.random() * .6,
+      c: colors[(Math.random() * colors.length) | 0],
+      o: burst ? 1 : .25 + Math.random() * .5, burst, life: 1
+    };
+  };
+  const P = Array.from({ length: innerWidth < 600 ? 22 : 36 }, () => { const p = make(); p.y = Math.random() * H; return p; });
+  const heart = (p) => {
+    x.save(); x.translate(p.x, p.y); x.rotate(p.rot + Math.sin(p.sw) * .15);
+    x.globalAlpha = p.o * p.life; x.fillStyle = p.c; const s = p.s / 16;
+    x.scale(s, s); x.beginPath();
+    x.moveTo(0, 6); x.bezierCurveTo(-10, -2, -8, -12, 0, -6); x.bezierCurveTo(8, -12, 10, -2, 0, 6);
+    x.fill(); x.restore();
+  };
+  const loop = () => {
+    x.clearRect(0, 0, W, H);
+    for (let i = P.length - 1; i >= 0; i--) {
+      const p = P[i]; p.sw += .02;
+      if (p.burst) { p.vy += .12; p.vx *= .98; p.life -= .015; if (p.life <= 0) { P.splice(i, 1); continue; } }
+      else { p.x += Math.sin(p.sw) * .35; if (p.y < -30) { Object.assign(p, make()); p.y = H + 20; } }
+      p.x += p.vx; p.y += p.vy; heart(p);
+    }
+    requestAnimationFrame(loop);
+  };
+  if (!reduce) loop();
+  return { burst(px, py, n = 14) { if (reduce) return; for (let i = 0; i < n; i++) P.push(make(px, py, true)); } };
+})();
+addEventListener("pointerdown", e => { if (!e.target.closest("input,select,textarea,.modal")) Hearts.burst(e.clientX, e.clientY, 8); });
+
+/* ---------- Galerie photos ---------- */
+const Gallery = (() => {
+  const wrap = $("#gallery-wrap"), lb = $("#lightbox"), track = $("#lb-track");
+  let idx = 0, lastFocus;
+  const albumBtn = () => CONFIG.albumLink
+    ? `<a class="btn" href="${esc(CONFIG.albumLink)}" target="_blank" rel="noopener">Voir l'album complet</a>` : "";
+  const count = () => { $("#lb-count").textContent = (idx + 1) + " / " + CONFIG.gallery.length; };
+  const go = i => { idx = Math.max(0, Math.min(CONFIG.gallery.length - 1, i)); track.children[idx]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); count(); };
+  const open = i => {
+    lastFocus = document.activeElement; lb.classList.add("open"); document.body.style.overflow = "hidden";
+    idx = i; requestAnimationFrame(() => { track.scrollLeft = track.clientWidth * i; count(); });
+    $("#lb-close").focus();
+  };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
+  $("#lb-close").onclick = close;
+  $("#lb-prev").onclick = () => go(idx - 1);
+  $("#lb-next").onclick = () => go(idx + 1);
+  track.addEventListener("scroll", () => { const i = Math.round(track.scrollLeft / track.clientWidth); if (i !== idx) { idx = i; count(); } }, { passive: true });
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowRight") go(idx + 1);
+    if (e.key === "ArrowLeft") go(idx - 1);
+  });
+  const render = () => {
+    const list = CONFIG.gallery;
+    if (!list.length) {
+      wrap.innerHTML = `<div class="empty-gal">${heartSvg}
+        <p>Les photos du mariage seront publiées ici après le 15 mai 2027. Revenez nous voir !</p>${albumBtn()}</div>`;
+      return;
+    }
+    wrap.innerHTML = `<div class="gallery">${list.map((src, i) =>
+      `<button type="button" data-i="${i}" aria-label="Agrandir la photo ${i + 1}"><img src="${esc(src)}" alt="Photo du mariage ${i + 1}" loading="lazy"></button>`).join("")}</div>
+      <div class="gal-foot"><span>${list.length} photo${list.length > 1 ? "s" : ""}</span>${albumBtn()}</div>`;
+    wrap.querySelectorAll(".gallery button").forEach(b => b.onclick = () => open(+b.dataset.i));
+    track.innerHTML = list.map((src, i) => `<figure><img src="${esc(src)}" alt="Photo du mariage ${i + 1}" loading="lazy"></figure>`).join("");
+  };
+  render();
+  return { render };
+})();
+
+/* ---------- Espace du marié : code à 4 chiffres + tableau de bord ---------- */
+const Admin = (() => {
+  const box = $("#admin"), dots = $("#ad-dots"), err = $("#ad-err"), pad = $("#ad-pad");
+  const MOMENTS = [
+    { label: "Bénédiction (10h)", match: ["Toute la journée", "La bénédiction religieuse"] },
+    { label: "Cocktail & dîner (16h)", match: ["Toute la journée", "Le cocktail et le dîner"] },
+    { label: "Soirée dansante (22h)", match: ["Toute la journée", "La soirée dansante"] }
+  ];
+  const sess = { get() { try { return sessionStorage.getItem("ba-code"); } catch (_) { return null; } },
+                 set(v) { try { sessionStorage.setItem("ba-code", v); } catch (_) {} },
+                 del() { try { sessionStorage.removeItem("ba-code"); } catch (_) {} } };
+  let code = "", rows = [], demo = false, busy = false, timer, lastFocus;
+
+  const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle("on", i < code.length));
+  const fail = msg => { err.textContent = msg; dots.classList.remove("shake"); void dots.offsetWidth; dots.classList.add("shake"); code = ""; paint(); };
+
+  async function fetchRows(k) {
+    if (!CONFIG.rsvpEndpoint) {
+      // Pas encore relié à Google Sheets : le code d'essai 0000 montre des données d'exemple
+      if (k === "0000") { demo = true; return demoRows(); }
+      throw new Error("not_configured");
+    }
+    demo = false;
+    const r = await fetch(CONFIG.rsvpEndpoint + "?key=" + encodeURIComponent(k) + "&t=" + Date.now());
+    const data = await r.json();
+    if (!data.ok) throw new Error(data.error || "bad_key");
+    return data.rows || [];
+  }
+
+  async function tryCode(k, silent) {
+    if (busy) return; busy = true; err.textContent = silent ? "" : "Vérification…";
+    try {
+      rows = await fetchRows(k);
+      sess.set(k); err.textContent = ""; showDash(); render();
+    } catch (e) {
+      sess.del();
+      if (silent) { err.textContent = ""; code = ""; paint(); }
+      else fail(e.message === "locked" ? "Trop d'essais. Réessayez dans 15 minutes."
+        : e.message === "not_configured" ? "La liste n'est pas encore reliée à Google Sheets (voir LISEZMOI)."
+        : e.message === "bad_key" ? "Code incorrect."
+        : "Connexion impossible. Vérifiez Internet et réessayez.");
+    } finally { busy = false; }
+  }
+
+  const press = v => {
+    if (busy) return;
+    err.textContent = "";
+    if (v === "del") code = code.slice(0, -1);
+    else if (code.length < 4) code += v;
+    paint();
+    if (code.length === 4) setTimeout(() => tryCode(code), 120);
+  };
+  pad.addEventListener("click", e => { const b = e.target.closest("button"); if (b) press(b.hasAttribute("data-del") ? "del" : b.textContent); });
+  addEventListener("keydown", e => {
+    if (!box.classList.contains("open")) return;
+    if (e.key === "Escape") return close();
+    if ($("#ad-pin").hidden) return;
+    if (/^\d$/.test(e.key)) press(e.key);
+    if (e.key === "Backspace") press("del");
+  });
+
+  function showDash() {
+    $("#ad-pin").hidden = true; $("#ad-dash").hidden = false; $("#ad-demo").hidden = !demo;
+    clearInterval(timer);
+    timer = setInterval(async () => { const k = sess.get(); if (k && box.classList.contains("open")) { try { rows = await fetchRows(k); render(); } catch (_) {} } }, 60000);
+  }
+  function lock() {
+    sess.del(); clearInterval(timer); rows = []; code = ""; paint();
+    $("#ad-dash").hidden = true; $("#ad-pin").hidden = false; err.textContent = "";
+  }
+  function open() {
+    lastFocus = document.activeElement; box.classList.add("open"); document.body.style.overflow = "hidden";
+    const k = sess.get();
+    if (k) tryCode(k, true); else lock();
+    $("#ad-close").focus();
+  }
+  function close() { box.classList.remove("open"); document.body.style.overflow = ""; clearInterval(timer); lastFocus && lastFocus.focus(); }
+
+  function render() {
+    const yes = rows.filter(r => r.presence === "Oui"), no = rows.filter(r => r.presence === "Non");
+    const total = yes.reduce((s, r) => s + (+r.personnes || 0), 0);
+    $("#ak-total").textContent = total;
+    $("#ak-resp").textContent = rows.length;
+    $("#ak-yes").textContent = yes.length;
+    $("#ak-no").textContent = no.length;
+    $("#ak-yes-pct").textContent = rows.length ? Math.round(yes.length / rows.length * 100) + " % des réponses" : "foyers";
+    $("#ak-avg").textContent = yes.length ? (total / yes.length).toFixed(1).replace(".", ",") : "0";
+    const goal = CONFIG.guestGoal || 0;
+    $("#ak-goal").textContent = goal ? `personnes, sur ${goal} prévues (${Math.round(total / goal * 100)} %)` : "personnes";
+    $("#ak-bar").parentElement.hidden = !goal;
+    if (goal) $("#ak-bar").style.width = Math.min(100, total / goal * 100) + "%";
+
+    const counts = MOMENTS.map(m => yes.filter(r => m.match.includes(r.moments)).reduce((s, r) => s + (+r.personnes || 0), 0));
+    const max = Math.max(1, ...counts);
+    $("#ad-bars").innerHTML = MOMENTS.map((m, i) => `<div class="ad-bar"><span>${esc(m.label)}</span><b>${counts[i]}</b><div class="t"><i style="width:${counts[i] / max * 100}%"></i></div></div>`).join("");
+
+    renderList();
+    const msgs = rows.filter(r => String(r.message || "").trim()).slice().reverse();
+    $("#ad-msgs").innerHTML = msgs.length ? msgs.map(r => `<blockquote>${esc(r.message)}<cite>${esc(r.nom)}</cite></blockquote>`).join("") : `<p class="ad-sub">Aucun message pour l'instant.</p>`;
+    $("#ad-updated").textContent = "Mis à jour à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + (demo ? " · exemple" : "");
+  }
+  function renderList() {
+    const q = $("#ad-q").value.trim().toLowerCase(), f = $("#ad-f").value;
+    const list = rows.slice().reverse().filter(r => (f === "all" || r.presence === f) && (!q || (r.nom + " " + r.telephone).toLowerCase().includes(q)));
+    $("#ad-rows").innerHTML = list.length ? list.map(r => {
+      const digits = String(r.telephone || "").replace(/[^\d]/g, "");
+      const d = r.date ? new Date(r.date).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) : "";
+      const yes = r.presence === "Oui";
+      return `<div class="ad-row"><b>${esc(r.nom)}<span class="pill ${yes ? "yes" : "no"}">${yes ? "Présent" : "Absent"}</span></b>
+        <span class="n">${yes ? (+r.personnes || 0) : "–"}</span>
+        <span class="meta">${yes ? esc(r.moments) + " · " : ""}${digits ? `<a href="https://wa.me/${digits}" target="_blank" rel="noopener">${esc(r.telephone)}</a> · ` : ""}${esc(d)}</span></div>`;
+    }).join("") : `<p class="ad-sub">Aucune réponse ne correspond.</p>`;
+    $("#ad-shown").textContent = `${list.length} réponse(s) · ${list.filter(r => r.presence === "Oui").reduce((s, r) => s + (+r.personnes || 0), 0)} personne(s)`;
+  }
+  $("#ad-q").addEventListener("input", renderList);
+  $("#ad-f").addEventListener("change", renderList);
+  $("#ad-refresh").onclick = async () => { const k = sess.get(); if (!k) return lock(); try { rows = await fetchRows(k); render(); toast("Liste actualisée"); } catch (_) { toast("Actualisation impossible"); } };
+  $("#ad-lock").onclick = lock;
+  $("#ad-close").onclick = close;
+  $("#open-admin").onclick = open;
+  $("#ad-csv").onclick = () => {
+    const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const lines = [["Date","Nom","Téléphone","Présence","Personnes","Moments","Message"].join(";")]
+      .concat(rows.map(r => [r.date, r.nom, r.telephone, r.presence, r.personnes, r.moments, r.message].map(cell).join(";")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + lines.join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = "invites-mariage-demo.csv"; document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  function demoRows() {
+    const names = ["Fatoumata Sow","Oumar Diallo","Aïssata Ba","Hamady Ly","Mariama Kane","Abdoulaye Sy","Coumba Tall","Ousmane Barry","Kadiata Wane","Samba Dia","Ramatoulaye Ndiaye","Thierno Bah"];
+    const moments = ["Toute la journée","Toute la journée","La bénédiction religieuse","Le cocktail et le dîner","La soirée dansante"];
+    const msgs = ["Qu'Allah bénisse votre union !","","Félicitations, on sera là inch'Allah.","","Désolée, je serai en voyage. Tous mes vœux de bonheur.",""];
+    const start = Date.now() - 10 * 864e5;
+    return names.map((n, i) => { const yes = i % 6 !== 4; return { date: new Date(start + i * 864e5).toISOString(), nom: n,
+      telephone: "+221 77 " + (100 + i * 37) + " 00 " + (10 + i), presence: yes ? "Oui" : "Non", personnes: yes ? 1 + (i * 7) % 4 : 0,
+      moments: yes ? moments[i % moments.length] : "", message: msgs[i % msgs.length] }; });
+  }
+  return { open };
+})();
+
+/* ---------- Toast ---------- */
+const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 2200); };
+
+/* ---------- RSVP ---------- */
+(() => {
+  const form = $("#rsvp-form"), out = $("#guests");
+  let n = 1;
+  const set = v => { n = Math.min(10, Math.max(1, v)); out.textContent = n; };
+  $("#minus").onclick = () => set(n - 1);
+  $("#plus").onclick = () => set(n + 1);
+  form.addEventListener("change", () => {
+    const yes = form.presence.value === "Oui";
+    $("#guests-wrap").hidden = !yes; $("#f-event").closest("label").hidden = !yes;
+  });
+  if (CONFIG.rsvpBackupForm) { $("#alt-link").href = CONFIG.rsvpBackupForm; $("#alt-form").hidden = false; }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const err = $("#err"); err.textContent = "";
+    const name = form.nom.value.trim();
+    if (name.length < 2) { err.textContent = "Indiquez votre nom et prénom pour que les mariés vous reconnaissent."; form.nom.focus(); return; }
+    const yes = form.presence.value === "Oui";
+    const data = {
+      nom: name, telephone: form.telephone.value.trim(), presence: form.presence.value,
+      personnes: yes ? n : 0, moments: yes ? form.moments.value : "", message: form.message.value.trim(),
+      date: new Date().toISOString()
+    };
+    const btn = $("#submit"); btn.disabled = true; btn.textContent = "Envoi en cours…";
+    try {
+      if (CONFIG.rsvpEndpoint) {
+        await fetch(CONFIG.rsvpEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) });
+      } else {
+        console.warn("RSVP non configuré : ajoutez CONFIG.rsvpEndpoint. Réponse :", data);
+      }
+      $("#done-title").textContent = yes ? `Merci ${name.split(" ")[0]} !` : "Merci de nous avoir prévenus";
+      $("#done-text").textContent = yes
+        ? `Nous avons hâte de vous recevoir le 15 mai. ${n > 1 ? n + " places sont réservées." : "Votre place est réservée."} (Démo : réponse non enregistrée.)`
+        : "Vous nous manquerez. Gardez-nous dans vos prières, et vous pouvez toujours nous envoyer un petit mot ou un cadeau.";
+      form.hidden = true; $("#done").hidden = false;
+      const r = $("#done").getBoundingClientRect(); Hearts.burst(r.left + r.width / 2, r.top + 40, 30);
+    } catch (_) {
+      err.textContent = "L'envoi n'a pas abouti. Vérifiez votre connexion puis réessayez.";
+    } finally { btn.disabled = false; btn.textContent = "Envoyer ma réponse"; }
+  });
+  $("#again").onclick = () => { form.reset(); set(1); form.dispatchEvent(new Event("change")); form.hidden = false; $("#done").hidden = true; form.nom.focus(); };
+})();
+
+/* ---------- Cadeau : QR code ---------- */
+(() => {
+  const modal = $("#gift"), qrBox = $("#qr"), tabs = $("#pay-tabs");
+  let current = 0, lastFocus;
+  const render = i => {
+    current = i; const p = CONFIG.payments[i];
+    [...tabs.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
+    qrBox.innerHTML = "";
+    const hasLink = !!p.url;
+    qrBox.classList.toggle("as-number", !hasLink);
+    if (hasLink) {
+      if (window.QRCode) new QRCode(qrBox, { text: p.url, width: 512, height: 512, colorDark: "#2a0c18", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+      else qrBox.textContent = "QR code indisponible, utilisez le lien ci-dessous.";
+      $("#pay-link").href = p.url;
+      $("#pay-link").textContent = "Ouvrir " + p.name;
+    } else {
+      qrBox.innerHTML = `<div class="pay-num"><small>${esc(p.name)}</small><b>${esc(p.number)}</b><span>au nom de ${esc(p.owner)}</span></div>`;
+    }
+    $("#pay-link").hidden = !hasLink;
+    $("#copy-pay").classList.toggle("solid", !hasLink);
+    $("#pay-intro").textContent = hasLink
+      ? "Scannez le QR code avec votre application, ou ouvrez directement le lien."
+      : `Envoyez votre cadeau par ${p.name} au numéro ci-dessous.`;
+    $("#pay-hint").textContent = hasLink ? `${p.name} · au nom de ${p.owner} · ${p.number}` : "";
+  };
+  tabs.innerHTML = CONFIG.payments.map(p => `<button type="button" role="tab">${esc(p.name)}</button>`).join("");
+  [...tabs.children].forEach((b, i) => b.onclick = () => render(i));
+  tabs.hidden = CONFIG.payments.length < 2;
+
+  const open = () => { lastFocus = document.activeElement; render(current); modal.classList.add("open"); $("#close-gift").focus(); document.body.style.overflow = "hidden"; };
+  const close = () => { modal.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); };
+  $("#open-gift").onclick = open;
+  $("#close-gift").onclick = close;
+  modal.addEventListener("click", e => { if (e.target === modal) close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("open")) close(); });
+
+  $("#copy-pay").onclick = async () => {
+    const num = CONFIG.payments[current].number;
+    try { await navigator.clipboard.writeText(num); toast("Numéro copié"); }
+    catch (_) { toast(num); }
+  };
+})();
+</script>
+</body>
+</html>
