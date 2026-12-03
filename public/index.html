@@ -8,7 +8,7 @@
 <meta property="og:title" content="Invitation Digitale · votre invitation de mariage dans un lien">
 <meta property="og:description" content="Programme, itinéraire, confirmation de présence, cadeau Wave et Orange Money. Touchez pour voir la démo.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2a0c18">
+<meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400;500;600;700&display=swap">
@@ -19,20 +19,22 @@
    Une colonne, pensée d'abord pour le téléphone.
    ============================================================ */
 :root{
-  --night:#2a0c18;      /* fond principal, vin profond */
-  --night-2:#3b1224;    /* surfaces */
-  --night-3:#5a1d36;    /* bordures, cartes */
-  --love:#ff5d7e;       /* rouge amour */
-  --gold:#e0b768;       /* or */
-  --gold-soft:#f7e3b8;  /* or clair */
-  --rose:#f4a6b5;       /* rose */
-  --ink:#fff1f1;        /* texte principal */
-  --muted:#d4aab8;      /* texte secondaire */
-  --ok:#8fe0b0;
+  /* Version claire : fond blanc, écritures roses */
+  --night:#ffffff;      /* fond principal, blanc */
+  --night-2:#fff6f8;    /* surfaces */
+  --night-3:#f7cfda;    /* bordures, cartes */
+  --love:#ff4f7b;       /* rose amour */
+  --gold:#e23d6d;       /* accent rose vif */
+  --gold-soft:#c2185b;  /* rose profond (titres, chiffres) */
+  --rose:#ec5b8a;       /* rose */
+  --ink:#a0244f;        /* texte principal, rose foncé lisible */
+  --muted:#b9607f;      /* texte secondaire */
+  --ok:#2e9e62;
+  --card:#fff6f8;
   --display:"Bodoni Moda", "Didot", "Times New Roman", serif;
   --body:"Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r:18px;
-  color-scheme:dark;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -358,6 +360,80 @@ footer .mono{font-family:var(--display);font-size:3rem;color:var(--gold);font-st
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   #hearts{display:none}
 }
+
+/* ============================================================
+   VERSION CLAIRE : fond blanc, écritures roses
+   (remplace les surfaces sombres de la version vin)
+   ============================================================ */
+html{overflow-x:clip}
+body{overflow-x:clip;background-color:#fff;
+  background-image:
+    radial-gradient(60% 40% at 0% 20%, rgba(255,79,123,.07), transparent 70%),
+    radial-gradient(55% 40% at 100% 60%, rgba(236,91,138,.07), transparent 70%)}
+.hero{background:#fff}
+.hero::after{background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.3) 40%,rgba(255,255,255,.92) 78%,#fff 100%)}
+.names{text-shadow:none}
+.names .n2{color:var(--gold-soft)}
+.cd{background:#fff;border-color:var(--night-3);box-shadow:0 6px 18px rgba(226,61,109,.08)}
+.quicknav{background:rgba(255,255,255,.92)}
+.quicknav a.on,.quicknav a:hover{color:#fff;background:var(--gold)}
+.btn{border-color:var(--gold);color:var(--gold)}
+.btn:hover{background:rgba(226,61,109,.08)}
+.btn.solid{background:linear-gradient(135deg,#ff6f96,var(--gold));color:#fff}
+.dress,.venue,.empty-gal,.ad-card,.ad-row{background:var(--card)}
+.venue{box-shadow:0 10px 30px rgba(226,61,109,.08)}
+.rsvp{background:#fff;box-shadow:0 14px 40px rgba(226,61,109,.10)}
+input,select,textarea{background:#fff;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#d79aae}
+.choice label{background:#fff;color:var(--ink)}
+.choice input:checked+label{background:rgba(226,61,109,.08);color:var(--gold-soft)}
+.stepper button{background:#fff}
+.err,.ad-err{color:#d32f2f!important}
+.mini{background:#fff;color:var(--ink)}
+.giftbar{background:linear-gradient(rgba(255,255,255,0),rgba(255,255,255,.96) 35%)}
+.giftbar .btn:not(.love){background:#fff}
+.modal{background:rgba(160,36,79,.35)}
+.sheet{background:#fff}
+.grip{background:var(--night-3)}
+.pay-tabs button[aria-selected="true"]{color:#fff}
+.toast{color:#fff}
+.step .who-tag{color:#fff}
+.lb-bar button,.lb-close{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.admin{background:#fff;background-image:radial-gradient(60% 40% at 0% 0%,rgba(255,79,123,.08),transparent 70%)}
+.ad-x,.ad-pad button{background:var(--card)}
+.ad-pad button:active{background:rgba(226,61,109,.15)}
+.ad-banner{background:rgba(226,61,109,.07);border-color:var(--night-3);color:var(--ink)}
+.ad-kpi.big{background:linear-gradient(135deg,#ff6f96,var(--gold));border-color:transparent}
+.ad-kpi.big b,.ad-kpi.big small,.ad-kpi.big span{color:#fff}
+.ad-kpi.big .ad-progress{background:rgba(255,255,255,.35)}
+.ad-progress,.ad-bar .t{background:#fbe3ea}
+.ad-msgs blockquote{background:var(--card)}
+.pill.no{color:#d84315;background:rgba(216,67,21,.1)}
+.demo-pill{background:rgba(255,255,255,.9);color:var(--ink)}
+.promo{background:linear-gradient(160deg,#fff0f4,#fff);box-shadow:0 14px 40px rgba(226,61,109,.10)}
+.try{background:#fff;border:1px dashed var(--night-3)}
+.feats li{color:var(--ink)}
+
+/* Boutons Oui / Non : le vrai bouton radio, invisible, débordait de l'écran
+   et faisait glisser la page sur le côté sur mobile */
+.choice{position:relative}
+.choice input{width:1px;height:1px;margin:0;left:0;top:0}
+
+/* Photo d'accueil plus grande, fondu vers le blanc */
+.hero.has-photo{padding-top:calc(env(safe-area-inset-top,0px) + 70svh)}
+.has-photo .hero-photo{height:86svh;background-position:center 15%;
+  -webkit-mask-image:linear-gradient(#000 68%,transparent);mask-image:linear-gradient(#000 68%,transparent)}
+.hero.has-photo::after{background:linear-gradient(180deg,transparent 0,transparent 56svh,rgba(255,255,255,.8) 72svh,#fff 86svh)}
+@media (min-width:760px){
+  .hero.has-photo{padding-top:calc(env(safe-area-inset-top,0px) + 74vh)}
+  .has-photo .hero-photo{width:min(700px,92%);height:86vh;border-radius:350px 350px 0 0}
+  .hero.has-photo::after{background:linear-gradient(180deg,transparent 0,transparent 58vh,rgba(255,255,255,.75) 74vh,#fff 88vh)}
+}
+
+/* Cadeau : QR code + numéro en dessous */
+.qr{box-shadow:0 10px 30px rgba(226,61,109,.15);border:1px solid var(--night-3);margin-bottom:14px}
+.pay-num{color:var(--ink);margin:0 0 16px}
+.pay-num b{color:var(--gold-soft)}
 </style>
 </head>
 <body>
@@ -646,7 +722,7 @@ footer .mono{font-family:var(--display);font-size:3rem;color:var(--gold);font-st
     <p id="pay-intro">Envoyez votre cadeau par Wave ou Orange Money.</p>
     <div class="pay-tabs" id="pay-tabs" role="tablist"></div>
     <div class="qr" id="qr" aria-label="QR code de paiement"></div>
-    <p id="pay-hint" style="font-size:.85rem"></p>
+    <div class="pay-num" id="pay-num"></div>
     <p class="demo-warn">Numéro de démonstration : n'envoyez pas d'argent.</p>
     <div class="btns">
       <a class="btn solid block" id="pay-link" target="_blank" rel="noopener">Ouvrir le lien de paiement</a>
@@ -829,7 +905,7 @@ const Hearts = (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const c = $("#hearts"), x = c.getContext("2d");
   let W, H;
-  const colors = ["#ff5d7e", "#f4a6b5", "#e0b768", "#ff8fa6", "#f7e3b8"];
+  const colors = ["#ff4f7b", "#f48fb1", "#ec407a", "#ff8fa6", "#f8bbd0"];
   const size = () => { const dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
   size(); addEventListener("resize", size);
   const make = (px, py, burst) => {
@@ -1105,21 +1181,15 @@ const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.a
     [...tabs.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
     qrBox.innerHTML = "";
     const hasLink = !!p.url;
-    qrBox.classList.toggle("as-number", !hasLink);
-    if (hasLink) {
-      if (window.QRCode) new QRCode(qrBox, { text: p.url, width: 512, height: 512, colorDark: "#2a0c18", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
-      else qrBox.textContent = "QR code indisponible, utilisez le lien ci-dessous.";
-      $("#pay-link").href = p.url;
-      $("#pay-link").textContent = "Ouvrir " + p.name;
-    } else {
-      qrBox.innerHTML = `<div class="pay-num"><small>${esc(p.name)}</small><b>${esc(p.number)}</b><span>au nom de ${esc(p.owner)}</span></div>`;
-    }
+    // QR code toujours affiché : le lien de paiement s'il existe, sinon le numéro (tel:)
+    const qrText = p.url || "tel:" + p.number.replace(/[^\d+]/g, "");
+    if (window.QRCode) new QRCode(qrBox, { text: qrText, width: 512, height: 512, colorDark: "#8a1538", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
+    else qrBox.textContent = "QR code indisponible, utilisez le numéro ci-dessous.";
+    $("#pay-num").innerHTML = `<small>${esc(p.name)}</small><b>${esc(p.number)}</b><span>au nom de ${esc(p.owner)}</span>`;
+    if (hasLink) { $("#pay-link").href = p.url; $("#pay-link").textContent = "Ouvrir " + p.name; }
     $("#pay-link").hidden = !hasLink;
     $("#copy-pay").classList.toggle("solid", !hasLink);
-    $("#pay-intro").textContent = hasLink
-      ? "Scannez le QR code avec votre application, ou ouvrez directement le lien."
-      : `Envoyez votre cadeau par ${p.name} au numéro ci-dessous.`;
-    $("#pay-hint").textContent = hasLink ? `${p.name} · au nom de ${p.owner} · ${p.number}` : "";
+    $("#pay-intro").textContent = `Scannez le QR code ou envoyez votre cadeau par ${p.name} au numéro ci-dessous.`;
   };
   tabs.innerHTML = CONFIG.payments.map(p => `<button type="button" role="tab">${esc(p.name)}</button>`).join("");
   [...tabs.children].forEach((b, i) => b.onclick = () => render(i));
