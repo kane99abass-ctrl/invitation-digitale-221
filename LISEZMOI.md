@@ -16,4 +16,4 @@ Tout se règle dans le bloc `CONFIG`, en bas de `public/index.html`.
 2. **WhatsApp de l'entreprise** : `demo.whatsapp` (ex. `"221770000000"`). Le bouton « Je veux mon invitation » apparaît alors, avec un message déjà rempli.
 
 ## Mise en ligne
-Même méthode que le site Ba & Ly : nouveau dépôt GitHub privé `invitation-digitale-demo`, puis Netlify > Add new project > Import from GitHub. Pensez à désactiver la protection d'accès (Visitor access) dans Netlify.
+Même méthode que le site Ba & Ly : dépôt GitHub `invitation-digitale-221`, puis Netlify > Add new project > Import from GitHub. Pensez à désactiver la protection d'accès (Visitor access) dans Netlify.

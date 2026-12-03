@@ -669,7 +669,7 @@ const CONFIG = {
   demo: {
     brand: "Invitation Digitale",
     // Numéro WhatsApp de l'entreprise, chiffres seulement avec l'indicatif (ex. "221770000000"). Vide = bouton masqué.
-    whatsapp: ""
+    whatsapp: "221774676256"
   },
 
   // Photo d'accueil : déposez la photo des mariés dans ce dossier sous ce nom
@@ -734,7 +734,7 @@ if (CONFIG.heroPhoto) {
 
 /* ---------- Bouton WhatsApp de l'entreprise (démo) ---------- */
 if (CONFIG.demo && CONFIG.demo.whatsapp) {
-  const msg = encodeURIComponent("Bonjour, j'ai vu la démo " + CONFIG.demo.brand + " et je veux une invitation pour mon mariage.");
+  const msg = encodeURIComponent("Bonjour " + CONFIG.demo.brand + " 👋\nJ'ai vu votre démo et je veux une invitation digitale pour mon mariage.\n\nNoms des mariés : \nDate : \nLieu : \n\nMerci !");
   const b = $("#demo-wa"); b.href = "https://wa.me/" + CONFIG.demo.whatsapp + "?text=" + msg; b.hidden = false;
 }
 
